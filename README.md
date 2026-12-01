@@ -51,10 +51,16 @@ CGO_ENABLED=0 go test ./...
 ```
 
 GitHub Actions (`.github/workflows/ci.yml`) runs **only the portable path**:
-`go test ./...`, builds the CLI, and smokes `./asl -backends process`.
+`go test ./...`, builds the CLI, and smokes `./asl -backends process`, on pushes to `main` and on
+pull requests, with `permissions: contents: read`.
 
 Container and gVisor backends are exercised locally when their runtimes exist;
 otherwise they are recorded as skipped.
+
+## Dependabot
+
+`.github/dependabot.yml` checks the `gomod` and `github-actions` ecosystems weekly with a 7-day
+cooldown.
 
 ## Design & threat model
 
